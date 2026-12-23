@@ -794,6 +794,15 @@ img, svg {
   animation-delay: -3.2s;
 }
 
+.tile--knowledge {
+  top: 0;
+  left: 50%;
+  margin-left: -42px;
+  --tile-color: #d17bff;
+  rotate: -3deg;
+  animation-delay: -0.6s;
+}
+
 @keyframes bob {
   from { translate: 0 0; }
   to { translate: 0 -12px; }
@@ -1246,6 +1255,17 @@ img, svg {
   height: 12px;
 }
 
+.tag--new {
+  background: var(--yellow);
+  border-color: transparent;
+  color: #15141f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px -6px rgba(255, 196, 0, 0.7);
+}
+
 .app h3 {
   margin-bottom: 12px;
   font-family: var(--font-display);
@@ -1312,6 +1332,57 @@ img, svg {
   text-transform: uppercase;
   color: var(--accent);
   white-space: nowrap;
+}
+
+/* ---------- Wide (featured) app card ---------- */
+
+.app--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-areas:
+    "top features"
+    "title features"
+    "desc features"
+    "desc foot";
+  column-gap: 48px;
+  row-gap: 10px;
+  align-items: start;
+  padding: 32px 34px;
+}
+
+.app--wide .app__top {
+  grid-area: top;
+  margin-bottom: 2px;
+}
+
+.app--wide .app__tags {
+  justify-content: flex-start;
+}
+
+.app--wide h3 {
+  grid-area: title;
+  margin-bottom: 0;
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
+}
+
+.app--wide .app__desc {
+  grid-area: desc;
+  margin-bottom: 0;
+}
+
+.app--wide .app__features {
+  grid-area: features;
+  align-self: start;
+  margin: 0;
+  padding-top: 6px;
+  border-top: 0;
+}
+
+.app--wide .app__foot {
+  grid-area: foot;
+  align-self: end;
+  margin-top: 0;
 }
 
 /* ==========================================================================
@@ -1898,6 +1969,40 @@ img, svg {
   }
 }
 
+@media (max-width: 900px) {
+  .app--wide {
+    display: flex;
+    column-gap: 0;
+    row-gap: 0;
+  }
+
+  .app--wide .app__top {
+    margin-bottom: 22px;
+  }
+
+  .app--wide h3 {
+    margin-bottom: 12px;
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  }
+
+  .app--wide .app__desc {
+    margin-bottom: 20px;
+  }
+
+  .app--wide .app__features {
+    align-self: stretch;
+    margin-top: auto;
+    margin-bottom: 26px;
+    padding-top: 18px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  }
+
+  .app--wide .app__foot {
+    align-self: stretch;
+    margin-top: auto;
+  }
+}
+
 @media (max-width: 760px) {
   .section {
     padding: 80px 0;
@@ -2007,6 +2112,10 @@ img, svg {
 
   .tile img {
     border-radius: 12px;
+  }
+
+  .tile--knowledge {
+    margin-left: -32px;
   }
 
   .mascot {
@@ -2178,6 +2287,10 @@ img, svg {
     width: 56px;
     height: 56px;
     border-radius: 16px;
+  }
+
+  .tile--knowledge {
+    margin-left: -28px;
   }
 
   .speech {
