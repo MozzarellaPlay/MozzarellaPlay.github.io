@@ -3,404 +3,439 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MozzarellaPlay — Мобильные приложения и игры</title>
-  <meta name="description" content="MozzarellaPlay — независимый разработчик мобильных приложений и игр для Android.">
-  <style>
-    /* ===== RESET & BASE ===== */
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      color: #1a1a2e;
-      background: #fafafa;
-      line-height: 1.6;
-    }
-    a { text-decoration: none; color: inherit; }
-    img { max-width: 100%; display: block; }
+  <title>MozzarellaPlay — игры и приложения для Android</title>
+  <meta name="description" content="MozzarellaPlay — независимая студия мобильных игр и приложений для Android. Головоломки, финансы и полезные инструменты — бесплатно в RuStore.">
+  <meta name="theme-color" content="#0b0b14">
+  <link rel="icon" type="image/webp" href="logo.webp">
 
-    /* ===== HEADER / NAV ===== */
-    header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(26, 26, 46, 0.95);
-      backdrop-filter: blur(10px);
-      padding: 0 2rem;
-      height: 64px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .logo {
-      font-size: 1.4rem; font-weight: 700; color: #fff;
-      display: flex; align-items: center; gap: .5rem;
-    }
-    .logo-text { color: #fff; }
-    .logo-text span { color: #f5c518; }
-    .logo-img {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-    nav { display: flex; gap: 1.5rem; }
-    nav a {
-      color: rgba(255,255,255,.75); font-size: .95rem;
-      transition: color .2s;
-    }
-    nav a:hover { color: #f5c518; }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mozzarellaplay.github.io/">
+  <meta property="og:title" content="MozzarellaPlay — игры и приложения для Android">
+  <meta property="og:description" content="Головоломки, финансы и полезные инструменты для Android. Бесплатно в RuStore, без регистрации и лишних сложностей.">
+  <meta property="og:image" content="https://mozzarellaplay.github.io/logo.webp">
 
-    /* ===== HERO ===== */
-    .hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center;
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-      color: #fff;
-      padding: 6rem 2rem 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::after {
-      content: '';
-      position: absolute; top: -50%; left: -50%;
-      width: 200%; height: 200%;
-      background: radial-gradient(circle at 30% 70%, rgba(245,197,24,.08) 0%, transparent 50%),
-                  radial-gradient(circle at 70% 30%, rgba(15,52,96,.3) 0%, transparent 50%);
-      animation: drift 20s ease-in-out infinite alternate;
-    }
-    @keyframes drift {
-      0% { transform: translate(0, 0) rotate(0deg); }
-      100% { transform: translate(-30px, 20px) rotate(3deg); }
-    }
-    .hero-content { position: relative; z-index: 1; max-width: 700px; }
-    .hero-logo {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin: 0 auto 1.5rem;
-      box-shadow: 0 4px 30px rgba(0,0,0,.3);
-    }
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 800;
-      margin-bottom: .5rem;
-      letter-spacing: -1px;
-    }
-    .hero h1 span { color: #f5c518; }
-    .hero .tagline {
-      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
-      color: rgba(255,255,255,.7);
-      margin-bottom: 2rem;
-    }
-    .hero-badges { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .badge {
-      background: rgba(255,255,255,.1);
-      border: 1px solid rgba(255,255,255,.15);
-      border-radius: 50px;
-      padding: .5rem 1.2rem;
-      font-size: .9rem;
-      color: rgba(255,255,255,.85);
-      display: flex; align-items: center; gap: .4rem;
-    }
-    .scroll-hint {
-      position: relative; z-index: 1;
-      margin-top: 3rem;
-      animation: bounce 2s infinite;
-      color: rgba(255,255,255,.4);
-      font-size: 1.5rem;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(10px); }
-    }
-
-    /* ===== SECTIONS ===== */
-    section { padding: 5rem 2rem; }
-    .section-title {
-      text-align: center;
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: .5rem;
-    }
-    .section-subtitle {
-      text-align: center;
-      color: #666;
-      margin-bottom: 3rem;
-      font-size: 1.05rem;
-    }
-
-    /* ===== APPS GRID ===== */
-    #apps { background: #fff; }
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .app-card {
-      background: #fafafa;
-      border: 1px solid #eee;
-      border-radius: 20px;
-      padding: 2rem;
-      transition: transform .3s, box-shadow .3s;
-      display: flex; flex-direction: column;
-    }
-    .app-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0,0,0,.08);
-    }
-    .app-icon-img {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      margin-bottom: 1.2rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,.1);
-      object-fit: cover;
-    }
-    .app-card h3 { font-size: 1.3rem; margin-bottom: .3rem; }
-    .app-category {
-      font-size: .85rem;
-      color: #888;
-      margin-bottom: .8rem;
-      display: flex; align-items: center; gap: .3rem;
-    }
-    .app-card p {
-      color: #555;
-      font-size: .95rem;
-      flex-grow: 1;
-      margin-bottom: 1.2rem;
-    }
-    .app-features {
-      list-style: none;
-      margin-bottom: 1.5rem;
-    }
-    .app-features li {
-      font-size: .88rem;
-      color: #666;
-      padding: .2rem 0;
-    }
-    .app-features li::before {
-      content: '✓ ';
-      color: #27ae60;
-      font-weight: 700;
-    }
-    .store-btn {
-      display: inline-flex;
-      align-items: center; gap: .5rem;
-      background: linear-gradient(135deg, #1a1a2e, #0f3460);
-      color: #fff;
-      padding: .7rem 1.5rem;
-      border-radius: 12px;
-      font-size: .95rem;
-      font-weight: 600;
-      transition: opacity .2s;
-      align-self: flex-start;
-    }
-    .store-btn:hover { opacity: .85; }
-
-    /* ===== ABOUT ===== */
-    #about { background: #fafafa; }
-    .about-content {
-      max-width: 700px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .about-content p {
-      color: #555;
-      font-size: 1.05rem;
-      margin-bottom: 1rem;
-    }
-    .about-avatar-img {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin: 0 auto 1.5rem;
-      box-shadow: 0 4px 20px rgba(0,0,0,.15);
-    }
-
-    /* ===== CONTACT ===== */
-    #contact {
-      background: linear-gradient(135deg, #1a1a2e, #0f3460);
-      color: #fff;
-      text-align: center;
-    }
-    #contact .section-title { color: #fff; }
-    #contact .section-subtitle { color: rgba(255,255,255,.6); }
-    .contact-links {
-      display: flex; gap: 1.5rem;
-      justify-content: center; flex-wrap: wrap;
-    }
-    .contact-link {
-      background: rgba(255,255,255,.1);
-      border: 1px solid rgba(255,255,255,.15);
-      padding: 1rem 2rem;
-      border-radius: 14px;
-      font-size: 1rem;
-      color: #fff;
-      transition: background .2s;
-      display: flex; align-items: center; gap: .5rem;
-    }
-    .contact-link:hover { background: rgba(255,255,255,.2); }
-
-    /* ===== FOOTER ===== */
-    footer {
-      background: #111;
-      color: rgba(255,255,255,.4);
-      text-align: center;
-      padding: 2rem;
-      font-size: .85rem;
-    }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 640px) {
-      header { padding: 0 1rem; }
-      nav { gap: 1rem; }
-      nav a { font-size: .85rem; }
-      section { padding: 3.5rem 1.2rem; }
-      .apps-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
-<!-- HEADER -->
-<header>
-  <div class="logo">
-    <img src="logo.webp" alt="Logo" class="logo-img">
-    <span class="logo-text">Mozzarella<span>Play</span></span>
-  </div>
-  <nav>
-    <a href="#apps">Приложения</a>
-    <a href="#about">О нас</a>
-    <a href="#contact">Контакты</a>
-  </nav>
-</header>
+  <!-- SVG sprite -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z" fill="currentColor"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2c.7 5.2 3.4 8 9 9-5.6 1-8.3 3.8-9 9-.7-5.2-3.4-8-9-9 5.6-1 8.3-3.8 9-9Z" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.5A4.2 4.2 0 0 1 12 7.8 4.2 4.2 0 0 1 19 10.5C19 15.7 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.3h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <img src="logo.webp" alt="MozzarellaPlay" class="hero-logo">
-    <h1>Mozzarella<span>Play</span></h1>
-    <p class="tagline">Мобильные приложения и игры для Android</p>
-    <div class="hero-badges">
-      <div class="badge">📱 Android</div>
-      <div class="badge">🎮 Игры</div>
-      <div class="badge">🛠️ Утилиты</div>
-      <div class="badge">🆓 Бесплатно</div>
-    </div>
-  </div>
-  <div class="scroll-hint">↓</div>
-</section>
-
-<!-- APPS -->
-<section id="apps">
-  <h2 class="section-title">Наши приложения</h2>
-  <p class="section-subtitle">Скачивайте бесплатно в RuStore</p>
-
-  <div class="apps-grid">
-
-    <!-- Мои финансы -->
-    <div class="app-card">
-      <img src="icon-finance.webp" alt="Мои финансы" class="app-icon-img">
-      <h3>Мои финансы</h3>
-      <div class="app-category">📂 Финансы &nbsp;·&nbsp; ⭐ 5,0</div>
-      <p>Простое и удобное приложение для ведения личного бюджета. Отслеживайте доходы и расходы, распределяйте траты по категориям и просматривайте наглядную статистику.</p>
-      <ul class="app-features">
-        <li>Быстрое добавление доходов и расходов</li>
-        <li>Собственные категории трат</li>
-        <li>Наглядная статистика и отчёты</li>
-        <li>Работа без интернета</li>
-      </ul>
-      <a href="https://www.rustore.ru/catalog/app/com.mozzarellaplay.yourfinapp" target="_blank" class="store-btn">
-        📥 Скачать в RuStore
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="MozzarellaPlay — наверх">
+        <span class="logo__pic"><img src="logo.webp" alt="" width="44" height="44"></span>
+        <span class="logo__text">Mozzarella<span>Play</span></span>
       </a>
+
+      <nav class="nav__menu" id="navMenu" aria-label="Основная навигация">
+        <a href="#apps">Игры и приложения</a>
+        <a href="#about">О студии</a>
+        <a href="#contact">Контакты</a>
+        <a class="btn btn--yellow btn--sm nav__menu-cta" href="https://www.rustore.ru/catalog/developer/0astr8" target="_blank" rel="noopener">
+          Мы в RuStore
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+      </nav>
+
+      <div class="nav__right">
+        <a class="btn btn--yellow btn--sm nav__cta" href="https://www.rustore.ru/catalog/developer/0astr8" target="_blank" rel="noopener">
+          Мы в RuStore
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--yellow"></span>
+        <span class="blob blob--violet"></span>
+        <span class="blob blob--teal"></span>
+        <span class="hero__dots"></span>
+      </div>
+
+      <div class="container">
+        <div class="hero__inner">
+          <div class="hero__content">
+            <div class="hero__badge reveal">
+              <span class="badge-dot"></span>
+              Инди-студия мобильных игр
+            </div>
+
+            <h1 class="hero__title reveal" style="--d:.06s">
+              Игры, в которые<br>
+              <span class="hl">хочется играть</span>
+            </h1>
+
+            <p class="hero__lead reveal" style="--d:.12s">
+              MozzarellaPlay создаёт головоломки, финансовые помощники и полезные инструменты для Android. Простые, бесплатные и без лишних сложностей — скачивайте в RuStore.
+            </p>
+
+            <div class="hero__actions reveal" style="--d:.18s">
+              <a class="btn btn--yellow btn--lg" href="#apps">
+                Смотреть приложения
+                <svg class="ico ico--move" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="https://www.rustore.ru/catalog/developer/0astr8" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg>
+                Страница в RuStore
+              </a>
+            </div>
+
+            <ul class="hero__perks reveal" style="--d:.24s">
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Бесплатно</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Без регистрации</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Android</li>
+            </ul>
+          </div>
+
+          <!-- Mascot stage -->
+          <div class="hero__stage reveal" style="--d:.2s">
+            <div class="stage">
+              <span class="stage__ring stage__ring--1" aria-hidden="true"></span>
+              <span class="stage__ring stage__ring--2" aria-hidden="true"></span>
+              <span class="stage__glow" aria-hidden="true"></span>
+
+              <svg class="deco deco--1" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+              <svg class="deco deco--2" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+              <svg class="deco deco--3" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+
+              <a class="tile tile--finance" href="#app-finance" aria-label="Мои финансы — перейти к приложению" title="Мои финансы">
+                <img src="icon-finance.webp" alt="" width="68" height="68">
+              </a>
+              <a class="tile tile--carjam" href="#app-carjam" aria-label="Машинки по Миру — перейти к игре" title="Машинки по Миру">
+                <img src="icon-carjam.webp" alt="" width="68" height="68">
+              </a>
+              <a class="tile tile--checked" href="#app-checked" aria-label="Проверено — перейти к приложению" title="Проверено">
+                <img src="icon-checked.webp" alt="" width="68" height="68">
+              </a>
+              <a class="tile tile--crosschet" href="#app-crosschet" aria-label="КросСчёт — перейти к игре" title="КросСчёт">
+                <img src="icon-crosschet.webp" alt="" width="68" height="68">
+              </a>
+
+              <button class="mascot" id="mascot" type="button" aria-label="Корги-маскот MozzarellaPlay — нажми, чтобы услышать «Гав!»">
+                <img src="logo.webp" alt="Корги — маскот MozzarellaPlay" width="240" height="240">
+              </button>
+
+              <div class="speech" id="speech" aria-hidden="true">Гав! Выбирай игру 👇</div>
+              <div class="sticker" aria-hidden="true">100% бесплатно</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facts -->
+        <div class="hero__facts reveal" style="--d:.1s">
+          <div class="fact" style="--c:var(--yellow)">
+            <div class="fact__num">4</div>
+            <div class="fact__label">приложения в RuStore</div>
+          </div>
+          <div class="fact" style="--c:var(--teal)">
+            <div class="fact__num">2</div>
+            <div class="fact__label">игры-головоломки</div>
+          </div>
+          <div class="fact" style="--c:var(--sky)">
+            <div class="fact__num">2</div>
+            <div class="fact__label">полезных инструмента</div>
+          </div>
+          <div class="fact" style="--c:var(--violet)">
+            <div class="fact__num">100%</div>
+            <div class="fact__label">бесплатно для всех</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker">
+        <div class="ticker__track">
+          <span>Головоломки</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>Финансы</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>Полезные инструменты</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>Android</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>RuStore</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>Бесплатно</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>Без регистрации</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>Головоломки</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>Финансы</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>Полезные инструменты</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>Android</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>RuStore</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>Бесплатно</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+          <span>Без регистрации</span><svg class="ico"><use href="#i-sparkle"></use></svg>
+        </div>
+      </div>
     </div>
 
-    <!-- Машинки по Миру -->
-    <div class="app-card">
-      <img src="icon-carjam.webp" alt="Машинки по Миру" class="app-icon-img">
-      <h3>Машинки по Миру</h3>
-      <div class="app-category">📂 Головоломки &nbsp;·&nbsp; 🎮 Игра</div>
-      <p>Весёлое путешествие с головоломками! Помогай машинкам выбраться из пробок, открывай новые страны и тренируй логику на множестве уровней.</p>
-      <ul class="app-features">
-        <li>Множество уровней с машинками</li>
-        <li>Открытие новых стран</li>
-        <li>Подходит детям и взрослым</li>
-        <li>Работа без интернета</li>
-      </ul>
-      <a href="https://www.rustore.ru/catalog/app/com.mozzarellaplay.carjam" target="_blank" class="store-btn">
-        📥 Скачать в RuStore
-      </a>
+    <!-- APPS -->
+    <section class="section section--apps" id="apps">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Каталог</span>
+          <h2 class="section-title">Наши игры и приложения</h2>
+          <p class="section-sub">Всё бесплатно и уже доступно в RuStore — выбирайте, во что сыграть или что взять на заметку.</p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Фильтр приложений">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все <span class="filter__count">4</span></button>
+          <button class="filter" type="button" data-filter="game" aria-pressed="false">🎮 Игры <span class="filter__count">2</span></button>
+          <button class="filter" type="button" data-filter="utility" aria-pressed="false">🧰 Полезные <span class="filter__count">2</span></button>
+        </div>
+        <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
+
+        <div class="apps" id="appsGrid">
+
+          <!-- Мои финансы -->
+          <article class="app reveal" id="app-finance" data-category="utility" style="--accent:#34d399; --accent2:#38bdf8; --d:.04s">
+            <div class="app__top">
+              <div class="app__icon">
+                <img src="icon-finance.webp" alt="Иконка приложения «Мои финансы»" width="80" height="80" loading="lazy">
+              </div>
+              <div class="app__tags">
+                <span class="tag tag--type">Полезное</span>
+                <span class="tag tag--cat">Финансы</span>
+                <span class="tag tag--rating"><svg class="ico" aria-hidden="true"><use href="#i-star"></use></svg>5,0</span>
+              </div>
+            </div>
+            <h3>Мои финансы</h3>
+            <p class="app__desc">Простое и удобное приложение для ведения личного бюджета. Отслеживайте доходы и расходы, распределяйте траты по категориям и просматривайте наглядную статистику.</p>
+            <ul class="app__features">
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Быстрое добавление доходов и расходов</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Собственные категории трат</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Наглядная статистика и отчёты</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Работа без интернета</li>
+            </ul>
+            <div class="app__foot">
+              <a class="btn btn--store" href="https://www.rustore.ru/catalog/app/com.mozzarellaplay.yourfinapp" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg>
+                Скачать в RuStore
+              </a>
+              <span class="app__free">Бесплатно</span>
+            </div>
+          </article>
+
+          <!-- Машинки по Миру -->
+          <article class="app reveal" id="app-carjam" data-category="game" style="--accent:#2dd4bf; --accent2:#fb923c; --d:.1s">
+            <div class="app__top">
+              <div class="app__icon">
+                <img src="icon-carjam.webp" alt="Иконка игры «Машинки по Миру»" width="80" height="80" loading="lazy">
+              </div>
+              <div class="app__tags">
+                <span class="tag tag--type">Игра</span>
+                <span class="tag tag--cat">Головоломки</span>
+              </div>
+            </div>
+            <h3>Машинки по Миру</h3>
+            <p class="app__desc">Весёлое путешествие с головоломками! Помогай машинкам выбраться из пробок, открывай новые страны и тренируй логику на множестве уровней.</p>
+            <ul class="app__features">
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Множество уровней с машинками</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Открытие новых стран</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Подходит детям и взрослым</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Работа без интернета</li>
+            </ul>
+            <div class="app__foot">
+              <a class="btn btn--store" href="https://www.rustore.ru/catalog/app/com.mozzarellaplay.carjam" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg>
+                Скачать в RuStore
+              </a>
+              <span class="app__free">Бесплатно</span>
+            </div>
+          </article>
+
+          <!-- Проверено -->
+          <article class="app reveal" id="app-checked" data-category="utility" style="--accent:#38bdf8; --accent2:#818cf8; --d:.04s">
+            <div class="app__top">
+              <div class="app__icon">
+                <img src="icon-checked.webp" alt="Иконка приложения «Проверено»" width="80" height="80" loading="lazy">
+              </div>
+              <div class="app__tags">
+                <span class="tag tag--type">Полезное</span>
+                <span class="tag tag--cat">Инструменты</span>
+              </div>
+            </div>
+            <h3>Проверено</h3>
+            <p class="app__desc">Закрыл ли я дверь? Выключил ли газ? Создайте список ежедневных проверок и отмечайте их перед выходом — с фото-подтверждением и точным временем.</p>
+            <ul class="app__features">
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Фото-подтверждение проверок</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Точное время фиксации</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Ежедневный сброс</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Полностью бесплатное</li>
+            </ul>
+            <div class="app__foot">
+              <a class="btn btn--store" href="https://www.rustore.ru/catalog/app/com.mozzarellaplay.ocr_app" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg>
+                Скачать в RuStore
+              </a>
+              <span class="app__free">Бесплатно</span>
+            </div>
+          </article>
+
+          <!-- КросСчёт -->
+          <article class="app reveal" id="app-crosschet" data-category="game" style="--accent:#a78bfa; --accent2:#34d399; --d:.1s">
+            <div class="app__top">
+              <div class="app__icon">
+                <img src="icon-crosschet.webp" alt="Иконка игры «КросСчёт»" width="80" height="80" loading="lazy">
+              </div>
+              <div class="app__tags">
+                <span class="tag tag--type">Игра</span>
+                <span class="tag tag--cat">Головоломки</span>
+              </div>
+            </div>
+            <h3>КросСчёт</h3>
+            <p class="app__desc">Математические кроссворды, которые затягивают! Заполняй сетку, решая примеры на сложение, вычитание, умножение и деление. Каждая клетка — маленькая задачка, каждый уровень — новый вызов!</p>
+            <ul class="app__features">
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Математические кроссворды с числами</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Уровни от простых к сложным</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Тренировка устного счёта</li>
+              <li><span class="check"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg></span>Работа без интернета</li>
+            </ul>
+            <div class="app__foot">
+              <a class="btn btn--store" href="https://www.rustore.ru/catalog/app/com.mozzarellplay.crosschet" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg>
+                Скачать в RuStore
+              </a>
+              <span class="app__free">Бесплатно</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section section--about" id="about">
+      <div class="container about">
+        <div class="about__visual reveal">
+          <div class="about__card">
+            <span class="about__sticker" aria-hidden="true">Android · RuStore</span>
+            <div class="about__avatar">
+              <img src="logo.webp" alt="Логотип MozzarellaPlay — корги" width="176" height="176" loading="lazy">
+            </div>
+            <div class="about__name">Mozzarella<span>Play</span></div>
+            <div class="about__role">Независимая indie-студия</div>
+          </div>
+        </div>
+
+        <div class="about__content">
+          <span class="eyebrow reveal">О студии</span>
+          <h2 class="section-title reveal" style="--d:.06s">Просто. Полезно. <span class="hl-teal">Бесплатно.</span></h2>
+          <p class="reveal" style="--d:.12s"><strong>MozzarellaPlay</strong> — независимый разработчик мобильных приложений и игр для Android. Создаю простые, полезные и бесплатные приложения, которыми приятно пользоваться каждый день.</p>
+          <p class="reveal" style="--d:.18s">Все приложения доступны в RuStore, работают без регистрации и без интернета: открыл, сделал дело, закрыл.</p>
+
+          <div class="values reveal" style="--d:.24s">
+            <div class="value">
+              <span class="value__icon value__icon--yellow"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"></use></svg></span>
+              <div><b>Просто</b><small>Понятно с первого экрана</small></div>
+            </div>
+            <div class="value">
+              <span class="value__icon value__icon--teal"><svg class="ico" aria-hidden="true"><use href="#i-bolt"></use></svg></span>
+              <div><b>Полезно</b><small>Решает конкретную задачу</small></div>
+            </div>
+            <div class="value">
+              <span class="value__icon value__icon--pink"><svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+              <div><b>Бесплатно</b><small>Все функции открыты</small></div>
+            </div>
+            <div class="value">
+              <span class="value__icon value__icon--sky"><svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+              <div><b>Без регистрации</b><small>Открыл и пользуйся</small></div>
+            </div>
+          </div>
+
+          <div class="about__sign reveal" style="--d:.3s">
+            <div class="sign__ava" aria-hidden="true">H</div>
+            <div>
+              <b>Hariton Myslivchik</b>
+              <span>Разработчик MozzarellaPlay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--contact" id="contact">
+      <div class="container">
+        <div class="contact reveal">
+          <div class="contact__mascot" aria-hidden="true">
+            <img src="logo.webp" alt="" width="240" height="240" loading="lazy">
+          </div>
+          <div class="contact__content">
+            <span class="eyebrow eyebrow--dark">Контакты</span>
+            <h2>Есть идея или вопрос?<br>Напишите — отвечу лично.</h2>
+            <p>Предложение о сотрудничестве, баг в игре или просто тёплые слова — буду рад любому сообщению.</p>
+
+            <div class="contact__actions">
+              <a class="btn btn--dark btn--lg" href="mailto:MozzarellaPlay@yandex.by">
+                <svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>
+                MozzarellaPlay@yandex.by
+              </a>
+              <button class="btn btn--outline-dark btn--lg" id="copyEmail" type="button" data-email="MozzarellaPlay@yandex.by">
+                <svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <span id="copyLabel">Скопировать</span>
+              </button>
+            </div>
+            <p class="contact__toast" id="copyToast" role="status" aria-live="polite"></p>
+
+            <div class="contact__links">
+              <a href="https://www.rustore.ru/catalog/developer/0astr8" target="_blank" rel="noopener">
+                Все приложения в RuStore
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a class="logo" href="#top" aria-label="MozzarellaPlay — наверх">
+            <span class="logo__pic"><img src="logo.webp" alt="" width="44" height="44" loading="lazy"></span>
+            <span class="logo__text">Mozzarella<span>Play</span></span>
+          </a>
+          <p>Мобильные игры и приложения для Android. Бесплатно, без регистрации и лишних сложностей.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="#apps">Приложения</a>
+          <a href="#about">О студии</a>
+          <a href="#contact">Контакты</a>
+          <a href="https://www.rustore.ru/catalog/developer/0astr8" target="_blank" rel="noopener">RuStore</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> MozzarellaPlay. Все приложения бесплатны и доступны в RuStore.</span>
+        <span class="footer__made">Сделано с <span class="heart" aria-hidden="true">♥</span> и щепоткой пикселей</span>
+      </div>
     </div>
+  </footer>
 
-    <!-- Проверено -->
-    <div class="app-card">
-      <img src="icon-checked.webp" alt="Проверено" class="app-icon-img">
-      <h3>Проверено</h3>
-      <div class="app-category">📂 Полезные инструменты</div>
-      <p>Закрыл ли я дверь? Выключил ли газ? Создайте список ежедневных проверок и отмечайте их перед выходом — с фото-подтверждением и точным временем.</p>
-      <ul class="app-features">
-        <li>Фото-подтверждение проверок</li>
-        <li>Точное время фиксации</li>
-        <li>Ежедневный сброс</li>
-        <li>Полностью бесплатное</li>
-      </ul>
-      <a href="https://www.rustore.ru/catalog/app/com.mozzarellaplay.ocr_app" target="_blank" class="store-btn">
-        📥 Скачать в RuStore
-      </a>
-    </div>
-
-    <!-- КросСчёт -->
-    <div class="app-card">
-      <img src="icon-crosschet.webp" alt="КросСчёт" class="app-icon-img">
-      <h3>КросСчёт</h3>
-      <div class="app-category">📂 Головоломки &nbsp;·&nbsp; 🎮 Игра</div>
-      <p>Математические кроссворды, которые затягивают! Заполняй сетку, решая примеры на сложение, вычитание, умножение и деление. Каждая клетка — маленькая задачка, каждый уровень — новый вызов!</p>
-      <ul class="app-features">
-        <li>Математические кроссворды с числами</li>
-        <li>Уровни от простых к сложным</li>
-        <li>Тренировка устного счёта</li>
-        <li>Работа без интернета</li>
-      </ul>
-      <a href="https://www.rustore.ru/catalog/app/com.mozzarellplay.crosschet" target="_blank" class="store-btn">
-        📥 Скачать в RuStore
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <h2 class="section-title">О студии</h2>
-  <p class="section-subtitle">Кто стоит за MozzarellaPlay</p>
-  <div class="about-content">
-    <img src="logo.webp" alt="MozzarellaPlay" class="about-avatar-img">
-    <p><strong>MozzarellaPlay</strong> — независимый разработчик мобильных приложений и игр для Android.</p>
-    <p>Создаю простые, полезные и бесплатные приложения, которыми приятно пользоваться каждый день. Все приложения доступны в RuStore, работают без регистрации и без интернета.</p>
-    <p style="color: #999; font-size: .9rem; margin-top: 1.5rem;">Разработчик: Hariton Myslivchik</p>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <h2 class="section-title">Контакты</h2>
-  <p class="section-subtitle">Есть вопросы или предложения? Напишите!</p>
-  <div class="contact-links">
-    <a href="mailto:MozzarellaPlay@yandex.by" class="contact-link">
-      ✉️ MozzarellaPlay@yandex.by
-    </a>
-    <a href="https://www.rustore.ru/catalog/developer/0astr8" target="_blank" class="contact-link">
-      📱 RuStore
-    </a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  © 2026 MozzarellaPlay. Все приложения бесплатны и доступны в RuStore.
-</footer>
-
+  <script src="assets/script.js"></script>
 </body>
 </html>
